@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Pendaftaran SMA Permata Bangsa</title>
+  <!-- Font Awesome 6 untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f4f7fc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(20px);
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      padding: 2.5rem 2.2rem;
+      transition: all 0.3s ease;
+    }
+
+    /* Header sekolah */
+    .header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .logo-icon {
+      font-size: 3.2rem;
+      color: #0f4c81;
+      background: #e6f0fa;
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon i {
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0b2b4a;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #4a5c6c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subtitle i {
+      color: #2b6f9c;
+      font-size: 1rem;
+    }
+
+    .badge {
+      background: #d4e3f5;
+      color: #0f3b5c;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.4px;
+    }
+
+    /* Progress bar */
+    .progress-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: #f0f4fa;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6b7b8b;
+    }
+
+    .step i {
+      font-size: 1.1rem;
+      color: #8a9aa8;
+    }
+
+    .step.active {
+      color: #0f4c81;
+    }
+
+    .step.active i {
+      color: #0f4c81;
+    }
+
+    .step.completed {
+      color: #1e7b4f;
+    }
+
+    .step.completed i {
+      color: #1e7b4f;
+    }
+
+    .divider {
+      flex: 1;
+      height: 3px;
+      background: #cfdde9;
+      margin: 0 8px;
+      border-radius: 10px;
+    }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-section {
+      background: #f9fcff;
+      border: 1px solid #eaf0f8;
+      border-radius: 24px;
+      padding: 1.6rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1a344c;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #e2ebf5;
+      padding-bottom: 0.6rem;
+    }
+
+    .section-title i {
+      color: #1f5f8b;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .field {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    label i {
+      font-size: 0.9rem;
+      color: #4f6f8f;
+    }
+
+    input, select, textarea {
+      padding: 0.7rem 1rem;
+      border: 1.5px solid #dce5f0;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: white;
+      transition: 0.2s ease;
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #1f6e9c;
+      box-shadow: 0 0 0 3px rgba(31, 110, 156, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .file-upload {
+      background: #f7faff;
+      border: 1.5px dashed #b8cee8;
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .file-upload:hover {
+      background: #edf4fd;
+    }
+
+    .file-upload input[type="file"] {
+      display: none;
+    }
+
+    .file-upload i {
+      font-size: 1.5rem;
+      color: #2b6f9c;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s;
+      background: white;
+    }
+
+    .btn-primary {
+      background: #0f4c81;
+      color: white;
+      box-shadow: 0 8px 18px rgba(15, 76, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #0b3961;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f0f4fa;
+      color: #1f3b54;
+      border: 1px solid #cdddec;
+    }
+
+    .btn-secondary:hover {
+      background: #e2ebf7;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #5d6f7e;
+      margin-top: 4px;
+    }
+
+    hr {
+      border: 0.5px solid #e0e9f2;
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    .agreement {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #253544;
+    }
+
+    .agreement input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #0f4c81;
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        padding: 1.8rem 1.2rem;
+      }
+      .row {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-icon">
+        <i class="fas fa-school"></i>
+      </div>
+      <h1>SMA Permata Bangsa</h1>
+      <div class="subtitle">
+        <i class="fas fa-map-pin"></i> Jl. Pendidikan No. 21, Jakarta
+        <span class="badge"><i class="fas fa-star"></i> Akreditasi A</span>
+      </div>
+    </div>
+
+    <!-- Progress indicator -->
+    <div class="progress-container">
+      <div class="step active" id="step1Indicator">
+        <i class="fas fa-user-edit"></i> <span>Data Diri</span>
+      </div>
+      <div class="divider"></div>
+      <div class="step" id="step2Indicator">
+        <i class="fas fa-file-alt"></i> <span>Dokumen</span>
+      </div>
+      <div class="divider"></div>
+      <div class="step" id="step3Indicator">
+        <i class="fas fa-check-circle"></i> <span>Konfirmasi</span>
+      </div>
+    </div>
+
+    <!-- Form Pendaftaran -->
+    <form id="registrationForm">
+      <!-- Bagian 1: Data Diri -->
+      <div class="form-section" id="section1">
+        <div class="section-title">
+          <i class="fas fa-id-card"></i> Informasi Calon Siswa
+        </div>
+        <div class="input-group">
+          <div class="row">
+            <div class="field">
+              <label><i class="fas fa-user"></i> Nama Lengkap</label>
+              <input type="text" id="namaLengkap" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="field">
+              <label><i class="fas fa-calendar-alt"></i> Tanggal Lahir</label>
+              <input type="date" id="tanggalLahir" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label><i class="fas fa-venus-mars"></i> Jenis Kelamin</label>
+              <select id="jenisKelamin" required>
+                <option value="" disabled selected>Pilih jenis kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><i class="fas fa-phone"></i> Nomor Telepon</label>
+              <input type="tel" id="nomorTelepon" placeholder="08xxxxxxxxxx" required>
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="fas fa-map-marker-alt"></i> Alamat</label>
+            <textarea id="alamat" placeholder="Tulis alamat lengkap" required></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 2: Dokumen & Nilai -->
+      <div class="form-section" id="section2">
+        <div class="section-title">
+          <i class="fas fa-folder-open"></i> Dokumen & Nilai
+        </div>
+        <div class="input-group">
+          <div class="row">
+            <div class="field">
+              <label><i class="fas fa-school"></i> Asal SMP</label>
+              <input type="text" id="asalSmp" placeholder="Nama SMP asal" required>
+            </div>
+            <div class="field">
+              <label><i class="fas fa-chart-line"></i> Rata-rata Nilai UN/SKR</label>
+              <input type="number" id="rataNilai" step="0.01" min="0" max="100" placeholder="Contoh: 85.50" required>
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="fas fa-upload"></i> Upload Ijazah / SKL (PDF/JPG)</label>
+            <div class="file-upload" id="fileUploadBox">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span id="fileLabel">Pilih file ijazah/SKL...</span>
+              <input type="file" id="dokumenFile" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+            <div class="note">Format: PDF, JPG, PNG (maks. 2MB)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 3: Konfirmasi & Submit -->
+      <div class="form-section" id="section3">
+        <div class="section-title">
+          <i class="fas fa-clipboard-check"></i> Konfirmasi Pendaftaran
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="agreementCheck" required>
+          <label for="agreementCheck" style="font-weight: 500;">Saya menyatakan data yang diisi benar dan siap mengikuti proses seleksi di SMA Permata Bangsa.</label>
+        </div>
+        <hr>
+        <div class="action-buttons">
+          <button type="button" class="btn btn-secondary" id="resetBtn"><i class="fas fa-redo-alt"></i> Reset Form</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn"><i class="fas fa-paper-plane"></i> Kirim Pendaftaran</button>
+        </div>
+        <div class="note" style="text-align: right; margin-top: 8px;">
+          <i class="fas fa-info-circle"></i> Pastikan semua data terisi dengan benar.
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // Elemen form & indikator
+      const form = document.getElementById('registrationForm');
+      const namaLengkap = document.getElementById('namaLengkap');
+      const tanggalLahir = document.getElementById('tanggalLahir');
+      const jenisKelamin = document.getElementById('jenisKelamin');
+      const nomorTelepon = document.getElementById('nomorTelepon');
+      const alamat = document.getElementById('alamat');
+      const asalSmp = document.getElementById('asalSmp');
+      const rataNilai = document.getElementById('rataNilai');
+      const dokumenFile = document.getElementById('dokumenFile');
+      const fileLabel = document.getElementById('fileLabel');
+      const agreementCheck = document.getElementById('agreementCheck');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Progress steps
+      const step1 = document.getElementById('step1Indicator');
+      const step2 = document.getElementById('step2Indicator');
+      const step3 = document.getElementById('step3Indicator');
+
+      // Update tampilan file
+      dokumenFile.addEventListener('change', function(e) {
+        if (this.files && this.files[0]) {
+          const fileName = this.files[0].name;
+          fileLabel.textContent = fileName.length > 25 ? fileName.substring(0,22)+'...' : fileName;
+          fileLabel.style.color = '#0f3b5c';
+        } else {
+          fileLabel.textContent = 'Pilih file ijazah/SKL...';
+          fileLabel.style.color = '';
+        }
+      });
+
+      // Klik pada box file upload
+      document.getElementById('fileUploadBox').addEventListener('click', function(e) {
+        if (e.target.tagName !== 'INPUT') {
+          dokumenFile.click();
+        }
+      });
+
+      // Fungsi update progress berdasarkan input (real-time visual)
+      function updateProgressVisual() {
+        // Cek bagian 1 terisi minimal
+        const section1Filled = namaLengkap.value.trim() !== '' &&
+                               tanggalLahir.value !== '' &&
+                               jenisKelamin.value !== '' &&
+                               nomorTelepon.value.trim() !== '' &&
+                               alamat.value.trim() !== '';
+        
+        const section2Filled = asalSmp.value.trim() !== '' &&
+                               rataNilai.value !== '' &&
+                               dokumenFile.files.length > 0;
+        
+        const section3Checked = agreementCheck.checked;
+
+        // Reset semua class
+        step1.className = 'step';
+        step2.className = 'step';
+        step3.className = 'step';
+
+        if (section1Filled && !section2Filled) {
+          step1.classList.add('completed');
+          step2.classList.add('active');
+        } else if (section1Filled && section2Filled && !section3Checked) {
+          step1.classList.add('completed');
+          step2.classList.add('completed');
+          step3.classList.add('active');
+        } else if (section1Filled && section2Filled && section3Checked) {
+          step1.classList.add('completed');
+          step2.classList.add('completed');
+          step3.classList.add('completed');
+        } else if (!section1Filled) {
+          step1.classList.add('active');
+        } else {
+          step1.classList.add('completed');
+          if (!section2Filled) step2.classList.add('active');
+        }
+      }
+
+      // Event listeners untuk update progress
+      const allInputs = [namaLengkap, tanggalLahir, jenisKelamin, nomorTelepon, alamat, asalSmp, rataNilai, agreementCheck];
+      allInputs.forEach(input => {
+        input.addEventListener('input', updateProgressVisual);
+        input.addEventListener('change', updateProgressVisual);
+      });
+      dokumenFile.addEventListener('change', updateProgressVisual);
+
+      // Validasi form sebelum submit
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Validasi sederhana
+        if (!namaLengkap.value.trim()) {
+          alert('Nama lengkap harus diisi.');
+          namaLengkap.focus();
+          return;
+        }
+        if (!tanggalLahir.value) {
+          alert('Tanggal lahir wajib dipilih.');
+          tanggalLahir.focus();
+          return;
+        }
+        if (!jenisKelamin.value) {
+          alert('Pilih jenis kelamin.');
+          jenisKelamin.focus();
+          return;
+        }
+        if (!nomorTelepon.value.trim()) {
+          alert('Nomor telepon harus diisi.');
+          nomorTelepon.focus();
+          return;
+        }
+        if (!alamat.value.trim()) {
+          alert('Alamat tidak boleh kosong.');
+          alamat.focus();
+          return;
+        }
+        if (!asalSmp.value.trim()) {
+          alert('Asal SMP wajib diisi.');
+          asalSmp.focus();
+          return;
+        }
+        if (!rataNilai.value || rataNilai.value < 0 || rataNilai.value > 100) {
+          alert('Rata-rata nilai harus antara 0 - 100.');
+          rataNilai.focus();
+          return;
+        }
+        if (dokumenFile.files.length === 0) {
+          alert('Unggah file ijazah atau SKL.');
+          return;
+        }
+        if (!agreementCheck.checked) {
+          alert('Centang pernyataan persetujuan.');
+          agreementCheck.focus();
+          return;
+        }
+
+        // Simulasi pengiriman data
+        const formData = {
+          nama: namaLengkap.value.trim(),
+          tglLahir: tanggalLahir.value,
+          kelamin: jenisKelamin.value,
+          telepon: nomorTelepon.value.trim(),
+          alamat: alamat.value.trim(),
+          asalSmp: asalSmp.value.trim(),
+          rataNilai: rataNilai.value,
+          dokumen: dokumenFile.files[0].name
+        };
+
+        console.log('Data pendaftaran:', formData);
+        
+        // Tampilkan pesan sukses
+        alert(`✅ Pendaftaran berhasil!\n\nSelamat, ${formData.nama}! Data Anda telah kami terima. Tim SMA Permata Bangsa akan menghubungi melalui nomor ${formData.telepon} untuk informasi selanjutnya.`);
+        
+        // Reset form setelah submit (opsional, bisa dikomentari jika ingin tetap)
+        form.reset();
+        fileLabel.textContent = 'Pilih file ijazah/SKL...';
+        fileLabel.style.color = '';
+        // Reset progress indicator
+        step1.className = 'step active';
+        step2.className = 'step';
+        step3.className = 'step';
+      });
+
+      // Tombol reset manual
+      resetBtn.addEventListener('click', function() {
+        if (confirm('Yakin ingin mengosongkan seluruh formulir?')) {
+          form.reset();
+          fileLabel.textContent = 'Pilih file ijazah/SKL...';
+          fileLabel.style.color = '';
+          step1.className = 'step active';
+          step2.className = 'step';
+          step3.className = 'step';
+        }
+      });
+
+      // Inisialisasi progress awal
+      updateProgressVisual();
+    })();
+  </script>
+</body>
+</html>
